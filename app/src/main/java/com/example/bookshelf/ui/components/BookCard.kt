@@ -1,13 +1,13 @@
 package com.example.bookshelf.ui.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import com.example.bookshelf.data.local.BookEntity
 
 @Composable
@@ -16,28 +16,27 @@ fun BookCard(
     isSaved: Boolean,
     onAddBook: () -> Unit
 ) {
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp),
+        shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 3.dp
         )
     ) {
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            AsyncImage(
-                model = book.coverUrl,
-                contentDescription = book.title,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .width(85.dp)
-                    .height(125.dp)
+            BookCover(
+                coverUrl = book.coverUrl,
+                title = book.title
             )
 
             Spacer(modifier = Modifier.width(16.dp))
@@ -48,14 +47,16 @@ fun BookCard(
 
                 Text(
                     text = book.title,
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
                     text = book.author,
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -65,8 +66,11 @@ fun BookCard(
                     enabled = !isSaved
                 ) {
                     Text(
-                        if (isSaved) "Saved in Library"
-                        else "Add to Library"
+                        if (isSaved) {
+                            "Saved in Library"
+                        } else {
+                            "Add to Library"
+                        }
                     )
                 }
             }

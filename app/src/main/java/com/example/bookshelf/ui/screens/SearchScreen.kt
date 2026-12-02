@@ -3,6 +3,8 @@ package com.example.bookshelf.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -70,11 +72,16 @@ fun SearchScreen(
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            Button(
+            IconButton(
                 onClick = viewModel::searchBooks,
                 enabled = query.isNotBlank()
             ) {
-                Text("Search")
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = "Search books",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(28.dp)
+                )
             }
         }
 
